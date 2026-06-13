@@ -5,7 +5,9 @@
         📋 Quản lý Mượn/Trả sách
         <span class="subtitle">Tạo phiếu mượn, trả sách, tính tiền phạt</span>
     </h1>
-    <a href="/tickets/add" class="btn btn-success">+ Tạo phiếu mượn</a>
+    <div style="display:flex;gap:10px;">
+        <a href="/tickets/add" class="btn btn-success">+ Tạo phiếu mượn</a>
+    </div>
 </div>
 
 {% if message %}
@@ -13,11 +15,27 @@
 {% endif %}
 
 <div class="search-bar">
-    <form action="/tickets/by-reader" method="get" style="display:flex;gap:10px;width:100%;">
+    <form action="/tickets/by-reader" method="get" style="display:flex;gap:10px;width:100%;flex-wrap:wrap;">
         <input type="text" name="reader_id" class="form-control" placeholder="🔍 Nhập mã độc giả để tra cứu..." value="{{ request.args.get('reader_id', '') }}">
         <button type="submit" class="btn btn-primary">Tra cứu</button>
+        <a href="/tickets" class="btn btn-secondary">Tất cả</a>
+        <a href="/tickets?status=borrowed" class="btn btn-warning">Đang mượn</a>
+        <a href="/tickets?status=returned" class="btn btn-success">Đã trả</a>
     </form>
 </div>
+
+<!-- Thống kê nhanh -->
+{% set total = tickets|length %}
+{% set borrowed = tickets|selectattr('status', 'equalto', 'borrowed')|list|length %}
+{% set returned = tickets|selectattr('status', 'equalto', 'returned')|list|length %}
+{% if total > 0 %}
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 20px;">
+    <div class="stat-card" style="padding:12px 16px;"><div class="stat-info"><h4 style="font-size:1.2rem;">{{ total }}</h4><p>Tổng phiếu</p></div></div>
+    <div class="stat-card" style="padding:12px 16px;"><div class="stat-info"><h4 style="font-size:1.2rem;color:#e67e22;">{{ borrowed }}</h4><p>Đang mượn</p></div></div>
+    <div class="stat-card" style="padding:12px 16px;"><div class="stat-info"><h4 style="font-size:1.2rem;color:#27ae60;">{{ returned }}</h4><p>Đã trả</p></div></div>
+    <div class="stat-card" style="padding:12px 16px;"><div class="stat-info"><h4 style="font-size:1.2rem;color:#3498db;">{{ reader_name if reader_name else '' }}</h4><p>Tra cứu</p></div></div>
+</div>
+{% endif %}
 
 <div class="table-container">
     <table>
@@ -25,6 +43,7 @@
             <tr>
                 <th>Mã PM</th>
                 <th>Độc giả</th>
+                <th>Sách mượn</th>
                 <th>Ngày mượn</th>
                 <th>Hạn trả</th>
                 <th>Ngày trả</th>
@@ -37,15 +56,51 @@
             {% for ticket in tickets %}
             <tr>
                 <td><strong>{{ ticket.ticket_id }}</strong></td>
-                <td>{{ ticket.reader_id }}</td>
+                <td>
+                    <a href="/readers/history/{{ ticket.reader_id }}" style="text-decoration:none;color:#2980b9;">
+                        {{ ticket.reader_id }}
+                    </a>
+                </td>
+                <td>
+                    {% if ticket.books %}
+                        {% for bid in ticket.books %}
+                            {% set found = namespace(val=false) %}
+                            {% for b in all_books %}
+                                {% if b.book_id == bid %}
+                                    <span class="badge badge-info">{{ b.title[:25] }}{% if b.title|length > 25 %}...{% endif %}</span>
+                                    {% set found.val = true %}
+                                {% endif %}
+                            {% endfor %}
+                            {% if not found.val %}
+                                <span class="badge badge-secondary">{{ bid }}</span>
+                            {% endif %}
+                            {% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <small style="color:#999;">---</small>
+                    {% endif %}
+                </td>
                 <td>{{ ticket.borrow_date }}</td>
-                <td>{{ ticket.due_date }}</td>
+                <td>
+                    {% if ticket.status == 'borrowed' %}
+                        {% set d1 = ticket.due_date.split('-')|map('int')|list %}
+                        {% set today = (now().strftime('%Y-%m-%d')).split('-')|map('int')|list %}
+                        {% set overdue = (today[0]*365 + today[1]*30 + today[2]) - (d1[0]*365 + d1[1]*30 + d1[2]) %}
+                        {% if overdue > 0 %}
+                            <span style="color:#e74c3c;font-weight:bold;">{{ ticket.due_date }} ⚠️</span>
+                        {% else %}
+                            {{ ticket.due_date }}
+                        {% endif %}
+                    {% else %}
+                        {{ ticket.due_date }}
+                    {% endif %}
+                </td>
                 <td>{{ ticket.return_date if ticket.return_date else '---' }}</td>
                 <td>
                     {% if ticket.status == 'returned' %}
-                    <span class="badge badge-success">Đã trả</span>
+                    <span class="badge badge-success">✅ Đã trả</span>
                     {% else %}
-                    <span class="badge badge-warning">Đang mượn</span>
+                    <span class="badge badge-warning">📖 Đang mượn</span>
                     {% endif %}
                 </td>
                 <td>
@@ -57,23 +112,29 @@
                         <span class="badge badge-success">0đ</span>
                         {% endif %}
                     {% else %}
-                    ---
+                        {% set fine_now = ticket.calculate_fine() %}
+                        {% if fine_now > 0 %}
+                        <span class="badge badge-danger">⚠️ {{ "{:,.0f}".format(fine_now) }}đ</span>
+                        {% else %}
+                        <span>---</span>
+                        {% endif %}
                     {% endif %}
                 </td>
                 <td class="text-center">
                     {% if ticket.status == 'borrowed' %}
                     <a href="/tickets/return/{{ ticket.ticket_id }}" class="btn btn-success btn-sm" onclick="return confirm('Xác nhận trả sách cho phiếu {{ ticket.ticket_id }}?')">📥 Trả sách</a>
                     {% else %}
-                    <span class="badge badge-success">✅</span>
+                    <span class="badge badge-success">✅ Hoàn tất</span>
                     {% endif %}
                 </td>
             </tr>
             {% endfor %}
             {% if not tickets %}
             <tr>
-                <td colspan="8" class="text-center empty-state">
-                    <span class="icon">📋</span>
+                <td colspan="9" class="text-center empty-state">
+                    <span class="icon" style="font-size:3rem;">📋</span>
                     <p>Không có phiếu mượn nào</p>
+                    <a href="/tickets/add" class="btn btn-success" style="margin-top:10px;">+ Tạo phiếu mượn đầu tiên</a>
                 </td>
             </tr>
             {% endif %}

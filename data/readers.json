@@ -46,5 +46,17 @@
     "name": "Bùi Quang Sơn",
     "email": "son.bui@email.com",
     "phone": "0908888888"
+  },
+  {
+    "reader_id": "R009",
+    "name": "Đỗ Ngọc Hà",
+    "email": "ha.dongoc@email.com",
+    "phone": "0909999999"
+  },
+  {
+    "reader_id": "R010",
+    "name": "Phan Văn Tài",
+    "email": "tai.phan@email.com",
+    "phone": "0910000000"
   }
 ]

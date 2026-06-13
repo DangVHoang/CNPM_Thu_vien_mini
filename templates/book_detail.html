@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        📖 {{ book.title }}
+        <span class="subtitle">{{ book.author }} | {{ book.category }} | {{ book.year }}</span>
+    </h1>
+    <div style="display:flex;gap:10px;">
+        <a href="/books/edit/{{ book.book_id }}" class="btn btn-warning">✏️ Sửa</a>
+        <a href="/books" class="btn btn-secondary">← Quay lại</a>
+    </div>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="stat-card" style="padding:15px;">
+        <div class="stat-icon blue">📖</div>
+        <div class="stat-info">
+            <h4 style="font-size:1.2rem;">{{ book.book_id }}</h4>
+            <p>Mã sách</p>
+        </div>
+    </div>
+    <div class="stat-card" style="padding:15px;">
+        <div class="stat-icon green">📚</div>
+        <div class="stat-info">
+            <h4 style="font-size:1.2rem;">{{ book.quantity }}</h4>
+            <p>Số lượng</p>
+        </div>
+    </div>
+    <div class="stat-card" style="padding:15px;">
+        <div class="stat-icon purple">{{ book.year }}</div>
+        <div class="stat-info">
+            <h4 style="font-size:1.2rem;">{{ book.year }}</h4>
+            <p>Năm XB</p>
+        </div>
+    </div>
+    <div class="stat-card" style="padding:15px;">
+        <div class="stat-icon orange"><span class="badge badge-info" style="font-size:0.9rem;">{{ book.category }}</span></div>
+        <div class="stat-info">
+            <h4 style="font-size:1rem;">{{ book.isbn }}</h4>
+            <p>ISBN</p>
+        </div>
+    </div>
+</div>
+
+<div class="section-header">
+    <h2>📋 Lịch sử mượn/trả</h2>
+</div>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Độc giả</th>
+                <th>Ngày mượn</th>
+                <th>Hạn trả</th>
+                <th>Ngày trả</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in related_tickets %}
+            <tr>
+                <td>{{ t.ticket_id }}</td>
+                <td><a href="/readers/history/{{ t.reader_id }}">{{ t.reader_id }}</a></td>
+                <td>{{ t.borrow_date }}</td>
+                <td>{{ t.due_date }}</td>
+                <td>{{ t.return_date if t.return_date else '---' }}</td>
+                <td>
+                    {% if t.status == 'returned' %}
+                    <span class="badge badge-success">Đã trả</span>
+                    {% else %}
+                    <span class="badge badge-warning">Đang mượn</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not related_tickets %}
+            <tr><td colspan="6" class="text-center empty-state"><span class="icon">📭</span><p>Chưa có lượt mượn nào</p></td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

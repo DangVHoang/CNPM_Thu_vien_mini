@@ -3,7 +3,7 @@
 <div class="top-bar">
     <h1 class="page-title">
         ➕ Tạo phiếu mượn sách
-        <span class="subtitle">Chọn độc giả và sách để tạo phiếu mượn</span>
+        <span class="subtitle">Chọn độc giả và chọn sách muốn mượn</span>
     </h1>
     <a href="/tickets" class="btn btn-secondary">← Quay lại</a>
 </div>
@@ -20,11 +20,13 @@
                 <input type="text" name="ticket_id" class="form-control" placeholder="VD: PM001" required>
             </div>
             <div class="form-group">
-                <label>Mã độc giả</label>
+                <label>Độc giả</label>
                 <select name="reader_id" class="form-control" required>
                     <option value="">-- Chọn độc giả --</option>
                     {% for r in readers %}
-                    <option value="{{ r.reader_id }}">[{{ r.reader_id }}] {{ r.name }}</option>
+                    <option value="{{ r.reader_id }}" {{ 'selected' if request.args.get('reader_id') == r.reader_id else '' }}>
+                        [{{ r.reader_id }}] {{ r.name }}
+                    </option>
                     {% endfor %}
                 </select>
             </div>
@@ -39,19 +41,52 @@
                 <input type="date" name="due_date" class="form-control" required>
             </div>
         </div>
+
         <div class="form-group">
-            <label>Mã sách (NHẬP MÃ SÁCH, cách nhau bằng dấu phẩy)</label>
-            <input type="text" name="book_ids" class="form-control" placeholder="VD: B001, B002, B003" required>
-            <small style="color:#888;">Sách khả dụng: 
+            <label>📚 Chọn sách muốn mượn (tích vào checkbox)</label>
+            <div style="max-height: 400px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px;">
                 {% for b in available_books %}
-                <strong>{{ b.book_id }}</strong> ({{ b.title }}){% if not loop.last %}, {% endif %}
+                <label style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; border-radius: 6px; transition: background 0.2s;"
+                       onmouseover="this.style.background='#f0f7ff'" onmouseout="this.style.background='transparent'">
+                    <input type="checkbox" name="book_ids" value="{{ b.book_id }}" style="width: 18px; height: 18px; cursor: pointer;">
+                    <span style="flex:1;">
+                        <strong>{{ b.book_id }}</strong> - {{ b.title }}
+                        <small style="color:#888;"> ({{ b.author }}, SL: {{ b.quantity }})</small>
+                    </span>
+                    <span class="badge badge-info">{{ b.category }}</span>
+                </label>
                 {% endfor %}
+                {% if not available_books %}
+                <p style="text-align:center;padding:30px;color:#999;">📭 Không có sách nào khả dụng để mượn</p>
+                {% endif %}
+            </div>
+            <small style="color:#888; margin-top:5px; display:block;">
+                Đã chọn: <span id="selected-count">0</span> cuốn sách
             </small>
         </div>
+
         <div class="form-actions">
-            <button type="submit" class="btn btn-success">📋 Tạo phiếu mượn</button>
+            <button type="submit" class="btn btn-success" id="submit-btn">📋 Tạo phiếu mượn</button>
             <a href="/tickets" class="btn btn-secondary">Hủy</a>
         </div>
     </form>
 </div>
+
+<script>
+// Đếm số sách đã chọn
+document.querySelectorAll('input[name="book_ids"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+        const checked = document.querySelectorAll('input[name="book_ids"]:checked').length;
+        document.getElementById('selected-count').textContent = checked;
+    });
+});
+// Validate form
+document.querySelector('form').addEventListener('submit', function(e) {
+    const checked = document.querySelectorAll('input[name="book_ids"]:checked').length;
+    if (checked === 0) {
+        alert('Vui lòng chọn ít nhất 1 cuốn sách!');
+        e.preventDefault();
+    }
+});
+</script>
 {% endblock %}
