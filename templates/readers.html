@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        👤 Quản lý Độc giả
+        <span class="subtitle">Đăng ký, xem lịch sử mượn sách</span>
+    </h1>
+    <a href="/readers/add" class="btn btn-success">+ Đăng ký độc giả</a>
+</div>
+
+{% if message %}
+<div class="alert {% if 'thành công' in message or '✅' in message %}alert-success{% else %}alert-danger{% endif %}">{{ message }}</div>
+{% endif %}
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Điện thoại</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reader in readers %}
+            <tr>
+                <td><strong>{{ reader.reader_id }}</strong></td>
+                <td>{{ reader.name }}</td>
+                <td>{{ reader.email }}</td>
+                <td>{{ reader.phone }}</td>
+                <td class="text-center">
+                    <a href="/readers/history/{{ reader.reader_id }}" class="btn btn-info btn-sm">📋 Lịch sử</a>
+                    <a href="/readers/edit/{{ reader.reader_id }}" class="btn btn-warning btn-sm">✏️ Sửa</a>
+                    <a href="/readers/delete/{{ reader.reader_id }}" class="btn btn-danger btn-sm" onclick="return confirm('Xóa độc giả {{ reader.name }}?')">🗑️ Xóa</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not readers %}
+            <tr>
+                <td colspan="5" class="text-center empty-state">
+                    <span class="icon">👤</span>
+                    <p>Không có độc giả nào</p>
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

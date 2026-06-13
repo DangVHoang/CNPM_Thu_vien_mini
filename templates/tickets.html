@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        📋 Quản lý Mượn/Trả sách
+        <span class="subtitle">Tạo phiếu mượn, trả sách, tính tiền phạt</span>
+    </h1>
+    <a href="/tickets/add" class="btn btn-success">+ Tạo phiếu mượn</a>
+</div>
+
+{% if message %}
+<div class="alert {% if 'thành công' in message or '✅' in message %}alert-success{% else %}alert-danger{% endif %}">{{ message }}</div>
+{% endif %}
+
+<div class="search-bar">
+    <form action="/tickets/by-reader" method="get" style="display:flex;gap:10px;width:100%;">
+        <input type="text" name="reader_id" class="form-control" placeholder="🔍 Nhập mã độc giả để tra cứu..." value="{{ request.args.get('reader_id', '') }}">
+        <button type="submit" class="btn btn-primary">Tra cứu</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã PM</th>
+                <th>Độc giả</th>
+                <th>Ngày mượn</th>
+                <th>Hạn trả</th>
+                <th>Ngày trả</th>
+                <th>Trạng thái</th>
+                <th>Tiền phạt</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td><strong>{{ ticket.ticket_id }}</strong></td>
+                <td>{{ ticket.reader_id }}</td>
+                <td>{{ ticket.borrow_date }}</td>
+                <td>{{ ticket.due_date }}</td>
+                <td>{{ ticket.return_date if ticket.return_date else '---' }}</td>
+                <td>
+                    {% if ticket.status == 'returned' %}
+                    <span class="badge badge-success">Đã trả</span>
+                    {% else %}
+                    <span class="badge badge-warning">Đang mượn</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if ticket.status == 'returned' %}
+                        {% set fine = ticket.calculate_fine() %}
+                        {% if fine > 0 %}
+                        <span class="badge badge-danger">{{ "{:,.0f}".format(fine) }}đ</span>
+                        {% else %}
+                        <span class="badge badge-success">0đ</span>
+                        {% endif %}
+                    {% else %}
+                    ---
+                    {% endif %}
+                </td>
+                <td class="text-center">
+                    {% if ticket.status == 'borrowed' %}
+                    <a href="/tickets/return/{{ ticket.ticket_id }}" class="btn btn-success btn-sm" onclick="return confirm('Xác nhận trả sách cho phiếu {{ ticket.ticket_id }}?')">📥 Trả sách</a>
+                    {% else %}
+                    <span class="badge badge-success">✅</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not tickets %}
+            <tr>
+                <td colspan="8" class="text-center empty-state">
+                    <span class="icon">📋</span>
+                    <p>Không có phiếu mượn nào</p>
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

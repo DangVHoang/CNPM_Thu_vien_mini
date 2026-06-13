@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        {% if book %}✏️ Sửa thông tin sách{% else %}➕ Thêm sách mới{% endif %}
+        <span class="subtitle">{{ book.title if book else 'Nhập thông tin sách' }}</span>
+    </h1>
+    <a href="/books" class="btn btn-secondary">← Quay lại</a>
+</div>
+
+{% if message %}
+<div class="alert {% if 'thành công' in message or '✅' in message %}alert-success{% else %}alert-danger{% endif %}">{{ message }}</div>
+{% endif %}
+
+<div class="form-card">
+    <form method="post" action="{{ '/books/edit/' + book.book_id if book else '/books/add' }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Mã sách</label>
+                <input type="text" name="book_id" class="form-control" value="{{ book.book_id if book else '' }}" placeholder="VD: B043" {% if book %}readonly{% endif %} required>
+            </div>
+            <div class="form-group">
+                <label>Tên sách</label>
+                <input type="text" name="title" class="form-control" value="{{ book.title if book else '' }}" placeholder="Tên sách" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tác giả</label>
+                <input type="text" name="author" class="form-control" value="{{ book.author if book else '' }}" placeholder="Tác giả" required>
+            </div>
+            <div class="form-group">
+                <label>ISBN</label>
+                <input type="text" name="isbn" class="form-control" value="{{ book.isbn if book else '' }}" placeholder="978-..." required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Thể loại</label>
+                <select name="category" class="form-control" required>
+                    <option value="">-- Chọn thể loại --</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if book and book.category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                    {% if not categories %}
+                    <option value="Khoa học máy tính">Khoa học máy tính</option>
+                    <option value="Văn học">Văn học</option>
+                    <option value="Kinh tế - Quản trị">Kinh tế - Quản trị</option>
+                    <option value="Khoa học tự nhiên">Khoa học tự nhiên</option>
+                    <option value="Kỹ thuật - Công nghệ">Kỹ thuật - Công nghệ</option>
+                    <option value="Lịch sử - Địa lý">Lịch sử - Địa lý</option>
+                    <option value="Ngoại ngữ">Ngoại ngữ</option>
+                    <option value="Tâm lý - Kỹ năng sống">Tâm lý - Kỹ năng sống</option>
+                    <option value="Thiếu nhi">Thiếu nhi</option>
+                    <option value="Khác">Khác</option>
+                    {% endif %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Năm xuất bản</label>
+                <input type="number" name="year" class="form-control" value="{{ book.year if book else '' }}" placeholder="2024" min="0" max="2100">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Số lượng</label>
+            <input type="number" name="quantity" class="form-control" value="{{ book.quantity if book else '' }}" placeholder="Số lượng" min="0" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">💾 Lưu</button>
+            <a href="/books" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
