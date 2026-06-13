@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        ➕ Tạo phiếu mượn sách
+        <span class="subtitle">Chọn độc giả và sách để tạo phiếu mượn</span>
+    </h1>
+    <a href="/tickets" class="btn btn-secondary">← Quay lại</a>
+</div>
+
+{% if message %}
+<div class="alert {% if 'thành công' in message or '✅' in message %}alert-success{% else %}alert-danger{% endif %}">{{ message }}</div>
+{% endif %}
+
+<div class="form-card">
+    <form method="post" action="/tickets/add">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Mã phiếu mượn</label>
+                <input type="text" name="ticket_id" class="form-control" placeholder="VD: PM001" required>
+            </div>
+            <div class="form-group">
+                <label>Mã độc giả</label>
+                <select name="reader_id" class="form-control" required>
+                    <option value="">-- Chọn độc giả --</option>
+                    {% for r in readers %}
+                    <option value="{{ r.reader_id }}">[{{ r.reader_id }}] {{ r.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Ngày mượn</label>
+                <input type="date" name="borrow_date" class="form-control" value="{{ today }}" required>
+            </div>
+            <div class="form-group">
+                <label>Hạn trả</label>
+                <input type="date" name="due_date" class="form-control" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Mã sách (NHẬP MÃ SÁCH, cách nhau bằng dấu phẩy)</label>
+            <input type="text" name="book_ids" class="form-control" placeholder="VD: B001, B002, B003" required>
+            <small style="color:#888;">Sách khả dụng: 
+                {% for b in available_books %}
+                <strong>{{ b.book_id }}</strong> ({{ b.title }}){% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </small>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">📋 Tạo phiếu mượn</button>
+            <a href="/tickets" class="btn btn-secondary">Hủy</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

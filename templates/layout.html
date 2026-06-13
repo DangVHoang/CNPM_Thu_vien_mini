@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Thư viện Mini</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">📚</span>
+                <h3>Thư viện Mini</h3>
+                <small>Mini Library</small>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="/" class="{{ 'active' if active_page == 'dashboard' else '' }}">
+                        <span class="icon">🏠</span><span>Trang chủ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/books" class="{{ 'active' if active_page == 'books' else '' }}">
+                        <span class="icon">📖</span><span>Quản lý Sách</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/readers" class="{{ 'active' if active_page == 'readers' else '' }}">
+                        <span class="icon">👤</span><span>Quản lý Độc giả</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tickets" class="{{ 'active' if active_page == 'tickets' else '' }}">
+                        <span class="icon">📋</span><span>Mượn/Trả sách</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/books/search" class="{{ 'active' if active_page == 'search' else '' }}">
+                        <span class="icon">🔍</span><span>Tìm kiếm sách</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

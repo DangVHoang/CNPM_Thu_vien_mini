@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        📊 Bảng điều khiển
+        <span class="subtitle">Tổng quan hệ thống thư viện</span>
+    </h1>
+</div>
+
+{% if message %}
+<div class="alert alert-success">{{ message }}</div>
+{% endif %}
+
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">📖</div>
+        <div class="stat-info">
+            <h4>{{ stats.total_books }}</h4>
+            <p>Tổng số sách</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">📚</div>
+        <div class="stat-info">
+            <h4>{{ stats.total_copies }}</h4>
+            <p>Tổng bản sao</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">{{ stats.categories_count }}</div>
+        <div class="stat-info">
+            <h4>{{ stats.categories|length }}</h4>
+            <p>Thể loại sách</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange">👤</div>
+        <div class="stat-info">
+            <h4>{{ stats.total_readers }}</h4>
+            <p>Độc giả</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">📋</div>
+        <div class="stat-info">
+            <h4>{{ stats.total_tickets }}</h4>
+            <p>Phiếu mượn</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red">🔴</div>
+        <div class="stat-info">
+            <h4>{{ stats.active_borrows }}</h4>
+            <p>Đang mượn</p>
+        </div>
+    </div>
+</div>
+
+<!-- Categories -->
+<div class="section-header">
+    <h2>📂 Danh mục thể loại</h2>
+</div>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Thể loại</th>
+                <th>Số lượng sách</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cat, count in stats.categories %}
+            <tr>
+                <td><strong>{{ cat }}</strong></td>
+                <td>{{ count }} cuốn</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Recent Books -->
+<div class="section-header">
+    <h2>📚 Sách mới nhất</h2>
+</div>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Thể loại</th>
+                <th>Số lượng</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in recent_books %}
+            <tr>
+                <td>{{ book.book_id }}</td>
+                <td><strong>{{ book.title }}</strong></td>
+                <td>{{ book.author }}</td>
+                <td><span class="badge badge-info">{{ book.category }}</span></td>
+                <td>
+                    {% if book.quantity > 0 %}
+                    <span class="badge badge-success">{{ book.quantity }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">Hết sách</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,10 +1,12 @@
 class Book:
-    def __init__(self, book_id, title, author, isbn, quantity):
+    def __init__(self, book_id, title, author, isbn, quantity, category="", year=0):
         self.book_id = book_id
         self.title = title
         self.author = author
         self.isbn = isbn
         self.quantity = quantity
+        self.category = category
+        self.year = year
 
     def to_dict(self):
         return {
@@ -12,7 +14,9 @@ class Book:
             "title": self.title,
             "author": self.author,
             "isbn": self.isbn,
-            "quantity": self.quantity
+            "quantity": self.quantity,
+            "category": self.category,
+            "year": self.year
         }
 
     @staticmethod
@@ -22,7 +26,9 @@ class Book:
             title=data["title"],
             author=data["author"],
             isbn=data["isbn"],
-            quantity=data["quantity"]
+            quantity=data["quantity"],
+            category=data.get("category", ""),
+            year=data.get("year", 0)
         )
 
     def __str__(self):

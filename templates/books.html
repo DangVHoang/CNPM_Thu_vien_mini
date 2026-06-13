@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="top-bar">
+    <h1 class="page-title">
+        📖 Quản lý Sách
+        <span class="subtitle">Thêm, sửa, xóa, tìm kiếm sách trong thư viện</span>
+    </h1>
+    <a href="/books/add" class="btn btn-success">+ Thêm sách</a>
+</div>
+
+{% if message %}
+<div class="alert {% if 'thành công' in message or '✅' in message %}alert-success{% else %}alert-danger{% endif %}">{{ message }}</div>
+{% endif %}
+
+<div class="search-bar">
+    <form action="/books/search" method="get" style="display:flex;gap:10px;width:100%;">
+        <input type="text" name="q" class="form-control" placeholder="🔍 Tìm kiếm theo tên, tác giả, ISBN..." value="{{ request.args.get('q', '') }}">
+        <button type="submit" class="btn btn-primary">Tìm</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>ISBN</th>
+                <th>Thể loại</th>
+                <th>Năm</th>
+                <th>Số lượng</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td><strong>{{ book.book_id }}</strong></td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td><small>{{ book.isbn }}</small></td>
+                <td><span class="badge badge-info">{{ book.category }}</span></td>
+                <td>{{ book.year }}</td>
+                <td>
+                    {% if book.quantity > 0 %}
+                    <span class="badge badge-success">{{ book.quantity }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">Hết sách</span>
+                    {% endif %}
+                </td>
+                <td class="text-center">
+                    <a href="/books/edit/{{ book.book_id }}" class="btn btn-warning btn-sm">✏️ Sửa</a>
+                    <a href="/books/delete/{{ book.book_id }}" class="btn btn-danger btn-sm" onclick="return confirm('Xóa sách {{ book.title }}?')">🗑️ Xóa</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not books %}
+            <tr>
+                <td colspan="8" class="text-center empty-state">
+                    <span class="icon">📭</span>
+                    <p>Không có sách nào</p>
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

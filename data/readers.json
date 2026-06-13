@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "reader_id": "R001",
+    "name": "Nguyễn Văn An",
+    "email": "an.nguyen@email.com",
+    "phone": "0901111111"
+  },
+  {
+    "reader_id": "R002",
+    "name": "Trần Thị Bình",
+    "email": "binh.tran@email.com",
+    "phone": "0902222222"
+  },
+  {
+    "reader_id": "R003",
+    "name": "Lê Hoàng Cường",
+    "email": "cuong.le@email.com",
+    "phone": "0903333333"
+  },
+  {
+    "reader_id": "R004",
+    "name": "Phạm Minh Đức",
+    "email": "duc.pham@email.com",
+    "phone": "0904444444"
+  },
+  {
+    "reader_id": "R005",
+    "name": "Hoàng Thị Mai",
+    "email": "mai.hoang@email.com",
+    "phone": "0905555555"
+  },
+  {
+    "reader_id": "R006",
+    "name": "Võ Văn Phúc",
+    "email": "phuc.vo@email.com",
+    "phone": "0906666666"
+  },
+  {
+    "reader_id": "R007",
+    "name": "Đặng Thị Quyên",
+    "email": "quyen.dang@email.com",
+    "phone": "0907777777"
+  },
+  {
+    "reader_id": "R008",
+    "name": "Bùi Quang Sơn",
+    "email": "son.bui@email.com",
+    "phone": "0908888888"
+  }
+]
