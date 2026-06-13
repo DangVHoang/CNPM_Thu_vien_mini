@@ -4,6 +4,14 @@
 Hệ thống Quản lý Thư viện Mini
 Mini Library Management System
 """
+import sys
+import io
+
+# Ensure UTF-8 output for Windows console
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+if hasattr(sys.stdin, 'buffer'):
+    sys.stdin = io.TextIOWrapper(sys.stdin.buffer, encoding='utf-8', errors='replace')
 
 from data.data_store import DataStore
 from controller.book_controller import BookController
