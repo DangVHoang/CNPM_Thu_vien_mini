@@ -19,6 +19,17 @@
     </form>
 </div>
 
+<!-- Category filter -->
+{% if categories %}
+<div style="margin-bottom: 15px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+    <strong>Lọc:</strong>
+    <a href="/books" class="btn btn-sm {% if not current_category %}btn-primary{% else %}btn-outline{% endif %}">Tất cả</a>
+    {% for cat in categories %}
+    <a href="/books?category={{ cat }}" class="btn btn-sm {% if current_category == cat %}btn-primary{% else %}btn-outline{% endif %}">{{ cat }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
 <div class="table-container">
     <table>
         <thead>
@@ -37,7 +48,7 @@
             {% for book in books %}
             <tr>
                 <td><strong>{{ book.book_id }}</strong></td>
-                <td>{{ book.title }}</td>
+                <td><a href="/books/{{ book.book_id }}" style="text-decoration:none;color:#2980b9;">{{ book.title }}</a></td>
                 <td>{{ book.author }}</td>
                 <td><small>{{ book.isbn }}</small></td>
                 <td><span class="badge badge-info">{{ book.category }}</span></td>
@@ -50,6 +61,7 @@
                     {% endif %}
                 </td>
                 <td class="text-center">
+                    <a href="/books/{{ book.book_id }}" class="btn btn-info btn-sm">🔍 Xem</a>
                     <a href="/books/edit/{{ book.book_id }}" class="btn btn-warning btn-sm">✏️ Sửa</a>
                     <a href="/books/delete/{{ book.book_id }}" class="btn btn-danger btn-sm" onclick="return confirm('Xóa sách {{ book.title }}?')">🗑️ Xóa</a>
                 </td>

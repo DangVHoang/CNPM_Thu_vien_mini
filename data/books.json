@@ -63,6 +63,78 @@
     "year": 2022
   },
   {
+    "book_id": "B043",
+    "title": "Java lập trình hướng đối tượng",
+    "author": "Nguyễn Minh Tuấn",
+    "isbn": "978-604-43",
+    "quantity": 7,
+    "category": "Khoa học máy tính",
+    "year": 2023
+  },
+  {
+    "book_id": "B044",
+    "title": "ReactJS và Redux trong thực tế",
+    "author": "Trần Duy Thanh",
+    "isbn": "978-604-44",
+    "quantity": 6,
+    "category": "Khoa học máy tính",
+    "year": 2024
+  },
+  {
+    "book_id": "B045",
+    "title": "Node.js xây dựng ứng dụng web",
+    "author": "Lê Văn Hoàng",
+    "isbn": "978-604-45",
+    "quantity": 5,
+    "category": "Khoa học máy tính",
+    "year": 2023
+  },
+  {
+    "book_id": "B046",
+    "title": "Docker và Kubernetes",
+    "author": "Phạm Quang Huy",
+    "isbn": "978-604-46",
+    "quantity": 4,
+    "category": "Khoa học máy tính",
+    "year": 2024
+  },
+  {
+    "book_id": "B047",
+    "title": "DevOps thực hành",
+    "author": "Nguyễn Đức Anh",
+    "isbn": "978-604-47",
+    "quantity": 6,
+    "category": "Khoa học máy tính",
+    "year": 2023
+  },
+  {
+    "book_id": "B048",
+    "title": "Bảo mật ứng dụng web",
+    "author": "Trần Minh Quang",
+    "isbn": "978-604-48",
+    "quantity": 5,
+    "category": "Khoa học máy tính",
+    "year": 2022
+  },
+  {
+    "book_id": "B049",
+    "title": "Machine Learning cơ bản",
+    "author": "Andrew Ng",
+    "isbn": "978-604-49",
+    "quantity": 8,
+    "category": "Khoa học máy tính",
+    "year": 2020
+  },
+  {
+    "book_id": "B050",
+    "title": "Deep Learning với TensorFlow",
+    "author": "François Chollet",
+    "isbn": "978-604-50",
+    "quantity": 4,
+    "category": "Khoa học máy tính",
+    "year": 2024
+  },
+  {
     "book_id": "B008",
     "title": "Truyện Kiều",
     "author": "Nguyễn Du",
@@ -117,6 +189,87 @@
     "year": 1869
   },
   {
+    "book_id": "B051",
+    "title": "Tắt đèn",
+    "author": "Ngô Tất Tố",
+    "isbn": "978-604-51",
+    "quantity": 10,
+    "category": "Văn học",
+    "year": 1939
+  },
+  {
+    "book_id": "B052",
+    "title": "Lão Hạc",
+    "author": "Nam Cao",
+    "isbn": "978-604-52",
+    "quantity": 12,
+    "category": "Văn học",
+    "year": 1943
+  },
+  {
+    "book_id": "B053",
+    "title": "Romeo và Juliet",
+    "author": "William Shakespeare",
+    "isbn": "978-604-53",
+    "quantity": 7,
+    "category": "Văn học",
+    "year": 1597
+  },
+  {
+    "book_id": "B054",
+    "title": "Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "isbn": "978-604-54",
+    "quantity": 9,
+    "category": "Văn học",
+    "year": 1887
+  },
+  {
+    "book_id": "B055",
+    "title": "Tam quốc diễn nghĩa",
+    "author": "La Quán Trung",
+    "isbn": "978-604-55",
+    "quantity": 6,
+    "category": "Văn học",
+    "year": 1400
+  },
+  {
+    "book_id": "B056",
+    "title": "Tây du ký",
+    "author": "Ngô Thừa Ân",
+    "isbn": "978-604-56",
+    "quantity": 8,
+    "category": "Văn học",
+    "year": 1592
+  },
+  {
+    "book_id": "B057",
+    "title": "Đồi gió hú",
+    "author": "Emily Brontë",
+    "isbn": "978-604-57",
+    "quantity": 5,
+    "category": "Văn học",
+    "year": 1847
+  },
+  {
+    "book_id": "B058",
+    "title": "Bố già",
+    "author": "Mario Puzo",
+    "isbn": "978-604-58",
+    "quantity": 7,
+    "category": "Văn học",
+    "year": 1969
+  },
+  {
+    "book_id": "B059",
+    "title": "Mắt biếc",
+    "author": "Nguyễn Nhật Ánh",
+    "isbn": "978-604-59",
+    "quantity": 15,
+    "category": "Văn học",
+    "year": 1990
+  },
+  {
     "book_id": "B014",
     "title": "Kinh tế học vi mô",
     "author": "Vũ Kim Dũng",
@@ -160,6 +313,60 @@
     "quantity": 9,
     "category": "Kinh tế - Quản trị",
     "year": 2011
+  },
+  {
+    "book_id": "B060",
+    "title": "Quản trị chiến lược",
+    "author": "Fred R. David",
+    "isbn": "978-604-60",
+    "quantity": 5,
+    "category": "Kinh tế - Quản trị",
+    "year": 2022
+  },
+  {
+    "book_id": "B061",
+    "title": "Kinh tế lượng cơ bản",
+    "author": "Damodar Gujarati",
+    "isbn": "978-604-61",
+    "quantity": 6,
+    "category": "Kinh tế - Quản trị",
+    "year": 2020
+  },
+  {
+    "book_id": "B062",
+    "title": "Quản lý dự án",
+    "author": "Harold Kerzner",
+    "isbn": "978-604-62",
+    "quantity": 7,
+    "category": "Kinh tế - Quản trị",
+    "year": 2021
+  },
+  {
+    "book_id": "B063",
+    "title": "Kinh tế vĩ mô",
+    "author": "Paul Krugman",
+    "isbn": "978-604-63",
+    "quantity": 8,
+    "category": "Kinh tế - Quản trị",
+    "year": 2021
+  },
+  {
+    "book_id": "B064",
+    "title": "Kế toán tài chính",
+    "author": "Nguyễn Việt",
+    "isbn": "978-604-64",
+    "quantity": 7,
+    "category": "Kinh tế - Quản trị",
+    "year": 2023
+  },
+  {
+    "book_id": "B065",
+    "title": "Quản trị thương hiệu",
+    "author": "Lê Đăng Lăng",
+    "isbn": "978-604-65",
+    "quantity": 5,
+    "category": "Kinh tế - Quản trị",
+    "year": 2022
   },
   {
     "book_id": "B019",
@@ -207,6 +414,60 @@
     "year": 2001
   },
   {
+    "book_id": "B066",
+    "title": "Sinh học phân tử",
+    "author": "James Watson",
+    "isbn": "978-604-66",
+    "quantity": 5,
+    "category": "Khoa học tự nhiên",
+    "year": 2020
+  },
+  {
+    "book_id": "B067",
+    "title": "Di truyền học đại cương",
+    "author": "Phạm Thành Hổ",
+    "isbn": "978-604-67",
+    "quantity": 6,
+    "category": "Khoa học tự nhiên",
+    "year": 2021
+  },
+  {
+    "book_id": "B068",
+    "title": "Toán rời rạc",
+    "author": "Nguyễn Văn Quang",
+    "isbn": "978-604-68",
+    "quantity": 8,
+    "category": "Khoa học tự nhiên",
+    "year": 2022
+  },
+  {
+    "book_id": "B069",
+    "title": "Vật lý lượng tử",
+    "author": "Lê Văn Trung",
+    "isbn": "978-604-69",
+    "quantity": 4,
+    "category": "Khoa học tự nhiên",
+    "year": 2023
+  },
+  {
+    "book_id": "B070",
+    "title": "Hóa hữu cơ",
+    "author": "Nguyễn Minh Đạo",
+    "isbn": "978-604-70",
+    "quantity": 7,
+    "category": "Khoa học tự nhiên",
+    "year": 2021
+  },
+  {
+    "book_id": "B071",
+    "title": "Đại số tuyến tính",
+    "author": "Trần Văn Hạo",
+    "isbn": "978-604-71",
+    "quantity": 12,
+    "category": "Khoa học tự nhiên",
+    "year": 2022
+  },
+  {
     "book_id": "B024",
     "title": "Điện tử cơ bản",
     "author": "Trần Văn Mão",
@@ -241,6 +502,60 @@
     "quantity": 6,
     "category": "Kỹ thuật - Công nghệ",
     "year": 2024
+  },
+  {
+    "book_id": "B072",
+    "title": "Kỹ thuật Robot",
+    "author": "Phạm Văn Hùng",
+    "isbn": "978-604-72",
+    "quantity": 5,
+    "category": "Kỹ thuật - Công nghệ",
+    "year": 2023
+  },
+  {
+    "book_id": "B073",
+    "title": "Năng lượng tái tạo",
+    "author": "Nguyễn Quốc Dũng",
+    "isbn": "978-604-73",
+    "quantity": 6,
+    "category": "Kỹ thuật - Công nghệ",
+    "year": 2022
+  },
+  {
+    "book_id": "B074",
+    "title": "IoT và Ứng dụng",
+    "author": "Trần Hoàng Vũ",
+    "isbn": "978-604-74",
+    "quantity": 7,
+    "category": "Kỹ thuật - Công nghệ",
+    "year": 2024
+  },
+  {
+    "book_id": "B075",
+    "title": "Cơ học kỹ thuật",
+    "author": "Nguyễn Văn Đạo",
+    "isbn": "978-604-75",
+    "quantity": 6,
+    "category": "Kỹ thuật - Công nghệ",
+    "year": 2021
+  },
+  {
+    "book_id": "B076",
+    "title": "Xử lý tín hiệu số",
+    "author": "Phạm Văn Bình",
+    "isbn": "978-604-76",
+    "quantity": 5,
+    "category": "Kỹ thuật - Công nghệ",
+    "year": 2022
+  },
+  {
+    "book_id": "B077",
+    "title": "Kiến trúc máy tính",
+    "author": "David Patterson",
+    "isbn": "978-604-77",
+    "quantity": 6,
+    "category": "Kỹ thuật - Công nghệ",
+    "year": 2020
   },
   {
     "book_id": "B028",
@@ -279,6 +594,42 @@
     "year": 2020
   },
   {
+    "book_id": "B078",
+    "title": "Hoàng Sa - Trường Sa",
+    "author": "Nguyễn Văn Huy",
+    "isbn": "978-604-78",
+    "quantity": 8,
+    "category": "Lịch sử - Địa lý",
+    "year": 2022
+  },
+  {
+    "book_id": "B079",
+    "title": "Lịch sử Việt Nam hiện đại",
+    "author": "Dương Trung Quốc",
+    "isbn": "978-604-79",
+    "quantity": 6,
+    "category": "Lịch sử - Địa lý",
+    "year": 2021
+  },
+  {
+    "book_id": "B080",
+    "title": "Các nền văn minh thế giới",
+    "author": "Vũ Dương Ninh",
+    "isbn": "978-604-80",
+    "quantity": 5,
+    "category": "Lịch sử - Địa lý",
+    "year": 2020
+  },
+  {
+    "book_id": "B081",
+    "title": "Địa lý kinh tế Việt Nam",
+    "author": "Nguyễn Minh Tuệ",
+    "isbn": "978-604-81",
+    "quantity": 7,
+    "category": "Lịch sử - Địa lý",
+    "year": 2023
+  },
+  {
     "book_id": "B032",
     "title": "English Grammar in Use",
     "author": "Raymond Murphy",
@@ -302,6 +653,51 @@
     "author": "Lê Văn H",
     "isbn": "978-604-34",
     "quantity": 8,
+    "category": "Ngoại ngữ",
+    "year": 2023
+  },
+  {
+    "book_id": "B082",
+    "title": "Tiếng Nhật Minna No Nihongo",
+    "author": "Tsuruo Yoshiko",
+    "isbn": "978-604-82",
+    "quantity": 12,
+    "category": "Ngoại ngữ",
+    "year": 2021
+  },
+  {
+    "book_id": "B083",
+    "title": "IELTS Writing Task 2",
+    "author": "Simon Corcoran",
+    "isbn": "978-604-83",
+    "quantity": 15,
+    "category": "Ngoại ngữ",
+    "year": 2023
+  },
+  {
+    "book_id": "B084",
+    "title": "Tiếng Hàn sơ cấp",
+    "author": "Lê Đăng Hoàng",
+    "isbn": "978-604-84",
+    "quantity": 8,
+    "category": "Ngoại ngữ",
+    "year": 2022
+  },
+  {
+    "book_id": "B085",
+    "title": "French for Beginners",
+    "author": "Dylane Moreau",
+    "isbn": "978-604-85",
+    "quantity": 6,
+    "category": "Ngoại ngữ",
+    "year": 2021
+  },
+  {
+    "book_id": "B086",
+    "title": "Tiếng Đức cấp tốc",
+    "author": "Nguyễn Thị Hương",
+    "isbn": "978-604-86",
+    "quantity": 5,
     "category": "Ngoại ngữ",
     "year": 2023
   },
@@ -342,6 +738,51 @@
     "year": 2008
   },
   {
+    "book_id": "B087",
+    "title": "Tư duy nhanh và chậm",
+    "author": "Daniel Kahneman",
+    "isbn": "978-604-87",
+    "quantity": 7,
+    "category": "Tâm lý - Kỹ năng sống",
+    "year": 2011
+  },
+  {
+    "book_id": "B088",
+    "title": "Sức mạnh của thói quen",
+    "author": "Charles Duhigg",
+    "isbn": "978-604-88",
+    "quantity": 8,
+    "category": "Tâm lý - Kỹ năng sống",
+    "year": 2012
+  },
+  {
+    "book_id": "B089",
+    "title": "Tâm lý học tội phạm",
+    "author": "Robert Ressler",
+    "isbn": "978-604-89",
+    "quantity": 5,
+    "category": "Tâm lý - Kỹ năng sống",
+    "year": 2019
+  },
+  {
+    "book_id": "B090",
+    "title": "Nghệ thuật giao tiếp",
+    "author": "Nguyễn Văn A",
+    "isbn": "978-604-90",
+    "quantity": 10,
+    "category": "Tâm lý - Kỹ năng sống",
+    "year": 2023
+  },
+  {
+    "book_id": "B091",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "isbn": "978-604-91",
+    "quantity": 18,
+    "category": "Tâm lý - Kỹ năng sống",
+    "year": 2018
+  },
+  {
     "book_id": "B039",
     "title": "Dế mèn phiêu lưu ký",
     "author": "Tô Hoài",
@@ -376,5 +817,149 @@
     "quantity": 14,
     "category": "Thiếu nhi",
     "year": 1998
+  },
+  {
+    "book_id": "B092",
+    "title": "Harry Potter và Hòn đá phù thủy",
+    "author": "J.K. Rowling",
+    "isbn": "978-604-92",
+    "quantity": 12,
+    "category": "Thiếu nhi",
+    "year": 1997
+  },
+  {
+    "book_id": "B093",
+    "title": "One Piece tập 1",
+    "author": "Eiichiro Oda",
+    "isbn": "978-604-93",
+    "quantity": 20,
+    "category": "Thiếu nhi",
+    "year": 1997
+  },
+  {
+    "book_id": "B094",
+    "title": "Naruto tập 1",
+    "author": "Masashi Kishimoto",
+    "isbn": "978-604-94",
+    "quantity": 18,
+    "category": "Thiếu nhi",
+    "year": 1999
+  },
+  {
+    "book_id": "B095",
+    "title": "Doraemon truyện ngắn",
+    "author": "Fujiko F. Fujio",
+    "isbn": "978-604-95",
+    "quantity": 25,
+    "category": "Thiếu nhi",
+    "year": 1974
+  },
+  {
+    "book_id": "B096",
+    "title": "Alô bác sĩ",
+    "author": "Phạm Văn Đà",
+    "isbn": "978-604-96",
+    "quantity": 10,
+    "category": "Thiếu nhi",
+    "year": 2020
+  },
+  {
+    "book_id": "B097",
+    "title": "Thám tử lừng danh Conan",
+    "author": "Gosho Aoyama",
+    "isbn": "978-604-97",
+    "quantity": 15,
+    "category": "Thiếu nhi",
+    "year": 1994
+  },
+  {
+    "book_id": "B098",
+    "title": "Y học thường thức",
+    "author": "Nguyễn Văn K",
+    "isbn": "978-604-98",
+    "quantity": 8,
+    "category": "Y học - Sức khỏe",
+    "year": 2023
+  },
+  {
+    "book_id": "B099",
+    "title": "Dinh dưỡng học",
+    "author": "Lê Thị Hợp",
+    "isbn": "978-604-99",
+    "quantity": 7,
+    "category": "Y học - Sức khỏe",
+    "year": 2022
+  },
+  {
+    "book_id": "B100",
+    "title": "Dược lý học",
+    "author": "Nguyễn Văn L",
+    "isbn": "978-604-100",
+    "quantity": 5,
+    "category": "Y học - Sức khỏe",
+    "year": 2021
+  },
+  {
+    "book_id": "B101",
+    "title": "Giải phẫu người",
+    "author": "Frank H. Netter",
+    "isbn": "978-604-101",
+    "quantity": 4,
+    "category": "Y học - Sức khỏe",
+    "year": 2020
+  },
+  {
+    "book_id": "B102",
+    "title": "Sức khỏe tâm thần",
+    "author": "Trần Văn M",
+    "isbn": "978-604-102",
+    "quantity": 6,
+    "category": "Y học - Sức khỏe",
+    "year": 2023
+  },
+  {
+    "book_id": "B103",
+    "title": "Lịch sử mỹ thuật",
+    "author": "Nguyễn Đăng Mạnh",
+    "isbn": "978-604-103",
+    "quantity": 5,
+    "category": "Nghệ thuật",
+    "year": 2020
+  },
+  {
+    "book_id": "B104",
+    "title": "Âm nhạc cơ bản",
+    "author": "Đỗ Dũng",
+    "isbn": "978-604-104",
+    "quantity": 7,
+    "category": "Nghệ thuật",
+    "year": 2022
+  },
+  {
+    "book_id": "B105",
+    "title": "Nhiếp ảnh từ A-Z",
+    "author": "Scott Kelby",
+    "isbn": "978-604-105",
+    "quantity": 6,
+    "category": "Nghệ thuật",
+    "year": 2023
+  },
+  {
+    "book_id": "B106",
+    "title": "Thiết kế đồ họa",
+    "author": "Nguyễn Văn N",
+    "isbn": "978-604-106",
+    "quantity": 8,
+    "category": "Nghệ thuật",
+    "year": 2023
+  },
+  {
+    "book_id": "B107",
+    "title": "Hội họa đương đại",
+    "author": "Lê Văn H",
+    "isbn": "978-604-107",
+    "quantity": 4,
+    "category": "Nghệ thuật",
+    "year": 2021
   }
 ]

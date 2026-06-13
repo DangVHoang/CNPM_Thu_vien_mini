@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Flask Web Application - Hệ thống Quản lý Thư viện Mini
+Improved version with checkbox book selection, status filtering, book names in tickets
 """
 import sys
 import io
@@ -24,6 +25,12 @@ data_store = DataStore()
 book_controller = BookController(data_store)
 reader_controller = ReaderController(data_store)
 ticket_controller = TicketController(data_store)
+
+
+# Make datetime.now() available in Jinja templates
+@app.context_processor
+def inject_now():
+    return {'now': datetime.now}
 
 
 def get_categories():
@@ -85,7 +92,13 @@ def dashboard():
 # ==================== BOOKS ====================
 @app.route("/books")
 def list_books():
-    books = book_controller.get_all_books()
+    # Lọc theo thể loại nếu có
+    category = request.args.get("category", "")
+    all_books = book_controller.get_all_books()
+    if category:
+        books = [b for b in all_books if b.category == category]
+    else:
+        books = all_books
     message = request.args.get("message", "")
     return render_template(
         "books.html",
@@ -93,6 +106,8 @@ def list_books():
         active_page="books",
         books=books,
         message=message,
+        categories=get_categories(),
+        current_category=category,
     )
 
 
@@ -193,6 +208,25 @@ def search_books():
         active_page="books",
         books=results,
         message=f"🔍 Tìm thấy {len(results)} kết quả cho '{keyword}'" if keyword else "",
+        categories=get_categories(),
+        current_category="",
+    )
+
+
+@app.route("/books/<book_id>")
+def book_detail(book_id):
+    book = book_controller.find_by_id(book_id)
+    if not book:
+        return redirect(url_for("list_books", message="❌ Không tìm thấy sách!"))
+    # Tìm các phiếu mượn có chứa sách này
+    all_tickets = ticket_controller.get_all_tickets()
+    related_tickets = [t for t in all_tickets if book_id in t.books]
+    return render_template(
+        "book_detail.html",
+        title=book.title,
+        active_page="books",
+        book=book,
+        related_tickets=related_tickets,
     )
 
 
@@ -269,11 +303,14 @@ def reader_history(reader_id):
     if not reader:
         return redirect(url_for("list_readers", message="❌ Không tìm thấy độc giả!"))
     tickets = ticket_controller.get_tickets_by_reader(reader_id)
+    all_books = book_controller.get_all_books()
     return render_template(
         "tickets.html",
         title=f"Lịch sử - {reader.name}",
         active_page="readers",
         tickets=tickets,
+        all_books=all_books,
+        reader_name=reader.name,
         message=f"📋 Lịch sử mượn sách của {reader.name}",
     )
 
@@ -281,13 +318,26 @@ def reader_history(reader_id):
 # ==================== TICKETS ====================
 @app.route("/tickets")
 def list_tickets():
-    tickets = ticket_controller.get_all_tickets()
+    all_tickets = ticket_controller.get_all_tickets()
+    # Lọc theo status nếu có
+    status_filter = request.args.get("status", "")
+    if status_filter == "borrowed":
+        tickets = [t for t in all_tickets if t.status == "borrowed"]
+    elif status_filter == "returned":
+        tickets = [t for t in all_tickets if t.status == "returned"]
+    else:
+        tickets = all_tickets
+    # Sắp xếp: phiếu đang mượn lên đầu
+    tickets.sort(key=lambda t: (0 if t.status == "borrowed" else 1, t.borrow_date), reverse=False)
+    
     message = request.args.get("message", "")
+    all_books = book_controller.get_all_books()
     return render_template(
         "tickets.html",
         title="Quản lý Mượn/Trả",
         active_page="tickets",
         tickets=tickets,
+        all_books=all_books,
         message=message,
     )
 
@@ -299,8 +349,19 @@ def add_ticket():
         reader_id = request.form["reader_id"].strip()
         borrow_date = request.form["borrow_date"].strip()
         due_date = request.form["due_date"].strip()
-        book_ids_raw = request.form["book_ids"].strip()
-        book_ids = [b.strip() for b in book_ids_raw.split(",") if b.strip()]
+        # Lấy danh sách book_ids từ checkbox (multiple values with same name)
+        book_ids = request.form.getlist("book_ids")
+
+        if not book_ids:
+            return render_template(
+                "ticket_form.html",
+                title="Tạo phiếu mượn",
+                active_page="tickets",
+                readers=reader_controller.get_all_readers(),
+                available_books=[b for b in book_controller.get_all_books() if b.quantity > 0],
+                today=datetime.now().strftime("%Y-%m-%d"),
+                message="❌ Vui lòng chọn ít nhất 1 cuốn sách!",
+            )
 
         # Kiểm tra độc giả
         reader = reader_controller.find_by_id(reader_id)
@@ -310,7 +371,7 @@ def add_ticket():
                 title="Tạo phiếu mượn",
                 active_page="tickets",
                 readers=reader_controller.get_all_readers(),
-                available_books=book_controller.get_all_books(),
+                available_books=[b for b in book_controller.get_all_books() if b.quantity > 0],
                 today=datetime.now().strftime("%Y-%m-%d"),
                 message="❌ Độc giả không tồn tại!",
             )
@@ -324,7 +385,7 @@ def add_ticket():
                     title="Tạo phiếu mượn",
                     active_page="tickets",
                     readers=reader_controller.get_all_readers(),
-                    available_books=book_controller.get_all_books(),
+                    available_books=[b for b in book_controller.get_all_books() if b.quantity > 0],
                     today=datetime.now().strftime("%Y-%m-%d"),
                     message=f"❌ Sách '{bid}' không tồn tại!",
                 )
@@ -334,7 +395,7 @@ def add_ticket():
                     title="Tạo phiếu mượn",
                     active_page="tickets",
                     readers=reader_controller.get_all_readers(),
-                    available_books=book_controller.get_all_books(),
+                    available_books=[b for b in book_controller.get_all_books() if b.quantity > 0],
                     today=datetime.now().strftime("%Y-%m-%d"),
                     message=f"❌ Sách '{book.title}' đã hết (số lượng = 0)!",
                 )
@@ -349,7 +410,7 @@ def add_ticket():
                 title="Tạo phiếu mượn",
                 active_page="tickets",
                 readers=reader_controller.get_all_readers(),
-                available_books=book_controller.get_all_books(),
+                available_books=[b for b in book_controller.get_all_books() if b.quantity > 0],
                 today=datetime.now().strftime("%Y-%m-%d"),
                 message=f"❌ {msg}",
             )
@@ -357,8 +418,9 @@ def add_ticket():
         # Giảm số lượng sách
         for bid in book_ids:
             book = book_controller.find_by_id(bid)
-            book.quantity -= 1
-            book_controller.update_book(bid, quantity=book.quantity)
+            if book:
+                book.quantity -= 1
+                book_controller.update_book(bid, quantity=book.quantity)
 
         return redirect(url_for("list_tickets", message=f"✅ {msg}"))
 
@@ -400,11 +462,14 @@ def tickets_by_reader():
     tickets = ticket_controller.get_tickets_by_reader(reader_id)
     reader = reader_controller.find_by_id(reader_id)
     reader_name = reader.name if reader else reader_id
+    all_books = book_controller.get_all_books()
     return render_template(
         "tickets.html",
         title=f"Phiếu mượn - {reader_name}",
         active_page="tickets",
         tickets=tickets,
+        all_books=all_books,
+        reader_name=reader_name,
         message=f"📋 Phiếu mượn của '{reader_name}' ({len(tickets)} phiếu)",
     )
 
